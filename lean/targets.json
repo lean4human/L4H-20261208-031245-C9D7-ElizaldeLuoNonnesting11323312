@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031245-C9D7-ElizaldeLuoNonnesting11323312",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $c_n$ count nonnesting permutations of the doubled multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid both classical patterns $1132$ and $3312$. Prove or refute the conjecture that $c_n=3^n-3\\cdot2^{n-1}+1$ for every $n\\ge1$. At $n=0$ the empty word gives $c_0=1$.",
+          "title": "Elizalde and Luo’s conjecture on nonnesting permutations avoiding 1132 and 3312",
+          "value": "This would give an exact count at every size for this pair of patterns and establish the enumerative link with the multiset partitions of A168583."
+        },
+        "zh": {
+          "statement": "令 $c_n$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的非嵌套排列中同时避免经典模式 $1132$ 与 $3312$ 的排列数。证明或否证如下猜想。对每个 $n\\ge1$，有 $c_n=3^n-3\\cdot2^{n-1}+1$。当 $n=0$ 时，唯一的空词给出 $c_0=1$。",
+          "title": "Elizalde 与 Luo 关于避免 1132 和 3312 的非嵌套排列计数猜想",
+          "value": "这一公式将给出该模式对在每个规模下的精确计数，并建立与 A168583 所计多重集分拆之间的计数关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "§4, Table 4, fourth data row ({1132, 3312}, A168583).",
+        "path": "README.md",
+        "prior_credit": "Elizalde and Luo proposed this formula in their first arXiv version and report checking the Table 4 conjectures through n = 8. Table 4 matches the positive-size values with OEIS A168583 at index n + 2. That entry credits Martin Griffiths for a sequence of multiset partition counts. The paper's Theorem 3.22 counts the class with the additional exclusion 1123.",
+        "revision": "ba85cbb98f82a931423e94610678b71cb2f1d253",
+        "sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c"
+      },
+      "state": "preparing",
+      "target_digest": "6572fc0ff2c498f2662048137b6a1e02aa989339e2020dc4b5e52fb20e0c1b8f"
+    }
+  }
 }
