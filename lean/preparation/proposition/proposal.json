@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "with exactly two copies of each of $1,\\dots,n$",
+      "id": "word_multiplicities",
+      "lean_fragment": "(∀ a : Fin n, (Finset.univ.filter fun i => w i = a).card = 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a subsequence at strictly increasing indices that preserves all strict comparisons and equalities",
+      "id": "classical_occurrence",
+      "lean_fragment": "∃ i : Fin 4 → Fin (2 * n), StrictMono i ∧\n    ∀ r s : Fin 4,\n      (w (i r) < w (i s) ↔ pattern r < pattern s) ∧\n      (w (i r) = w (i s) ↔ pattern r = pattern s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the word avoids both $1221$ and $2112$",
+      "id": "nonnesting",
+      "lean_fragment": "¬ ElizaldeLuo.occurs w ![1, 2, 2, 1] ∧\n    ¬ ElizaldeLuo.occurs w ![2, 1, 1, 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "avoid both classical patterns $1132$ and $3312$",
+      "id": "pattern_pair",
+      "lean_fragment": "¬ ElizaldeLuo.occurs w ![1, 1, 3, 2] ∧\n    ¬ ElizaldeLuo.occurs w ![3, 3, 1, 2]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_n$ count nonnesting permutations",
+      "id": "exact_cardinality",
+      "lean_fragment": "(Finset.univ.filter fun w : Fin (2 * n) → Fin n => ElizaldeLuo.admissible w).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$c_n=3^n-3\\cdot2^{n-1}+1$ for every $n\\ge1$",
+      "id": "positive_sizes",
+      "lean_fragment": "∀ n : ℕ, ElizaldeLuo.count (n + 1) + 3 * 2 ^ n = 3 ^ (n + 1) + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $n=0$ the empty word gives $c_0=1$",
+      "id": "empty_word",
+      "lean_fragment": "ElizaldeLuo.count 0 = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba85cbb98f82a931423e94610678b71cb2f1d253",
+  "reading": {
+    "en": {
+      "contribution": "This target asks for a proof or disproof of the fourth row's exact count at every positive size. It also records the count of one at size zero.",
+      "credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "motivation": "Section 4 records concrete exact enumeration conjectures for nonnesting doubled words avoiding length-four patterns.",
+      "statement": "Let $c_n$ count nonnesting permutations of the doubled multiset $\\{1,1,2,2,\\ldots,n,n\\}$ that avoid both classical patterns $1132$ and $3312$. Prove or refute the conjecture that $c_n=3^n-3\\cdot2^{n-1}+1$ for every $n\\ge1$. At $n=0$ the empty word gives $c_0=1$.",
+      "title": "Elizalde and Luo’s conjecture on nonnesting permutations avoiding 1132 and 3312"
+    },
+    "zh": {
+      "contribution": "本命题要求证明或否证表 4 第 4 条数据行对每个正整数规模的精确计数，并记录唯一空词的计数为一。",
+      "credit": "Sergi Elizalde 与 Amya Luo 在 2024 年 arXiv 初版中提出该公式，第 6 版报告检验至 n=8。Martin Griffiths 提交的 OEIS A168583 计数多重集分拆，其下标 n+2 对应该猜想的正规模。两位论文作者的定理 3.22 计数额外避免 1123 的子类。",
+      "motivation": "论文第 4 节提出若干避免四字母模式的非嵌套双重词精确计数猜想。",
+      "statement": "令 $c_n$ 为多重集 $\\{1,1,2,2,\\ldots,n,n\\}$ 的非嵌套排列中同时避免经典模式 $1132$ 与 $3312$ 的排列数。证明或否证如下猜想。对每个 $n\\ge1$，有 $c_n=3^n-3\\cdot2^{n-1}+1$。当 $n=0$ 时，唯一的空词给出 $c_0=1$。",
+      "title": "Elizalde 与 Luo 关于避免 1132 和 3312 的非嵌套排列计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-031245-C9D7-ElizaldeLuoNonnesting11323312",
+  "review_scope": {
+    "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+    "correspondence": {
+      "conclusion": "For every positive integer size n, the exact count is 3^n - 3*2^(n-1) + 1. The frozen proposition also records the uniquely determined empty-word count 1.",
+      "correspondence": "Enumerating the admissible Fin-valued functions gives c_n exactly. Reindexing n=m+1 and adding 3*2^m to both sides gives the Lean natural-number equality. The empty-word conjunct follows from the definitions.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "reviewer": "site-review-y1HlN62tq8qjv_OnRE7dQzmUblpSedJkMdiWJ3jqykg",
+      "scope": "The fourth data row concerns the single pattern set {1132,3312}. Problem 1 concerns the single pattern 123 and Theorem 4.1 concerns a descent polynomial for middle-repeat patterns. The table's shared algebraic OGF is for the second and third data rows.",
+      "source_statement": "Elizalde and Luo, Pattern avoidance in nonnesting permutations, arXiv:2412.00336v6, section 4, Table 4, fourth data row, with the definitions of classical occurrence and nonnesting in section 1."
+    },
+    "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+    "domains": "The size is a nonnegative integer. The tabulated expression is evaluated for positive sizes. All words have length 2*n and use exactly the specified doubled alphabet.",
+    "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+    "preparer": "site-publication-ba85cbb98f82a931423e94610678b71cb2f1d253",
+    "reviewer": "site-review-y1HlN62tq8qjv_OnRE7dQzmUblpSedJkMdiWJ3jqykg",
+    "source_sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c",
+    "target_digest": "6572fc0ff2c498f2662048137b6a1e02aa989339e2020dc4b5e52fb20e0c1b8f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "§4, Table 4, fourth data row ({1132, 3312}, A168583).",
+    "path": "README.md",
+    "prior_credit": "Elizalde and Luo proposed this formula in their first arXiv version and report checking the Table 4 conjectures through n = 8. Table 4 matches the positive-size values with OEIS A168583 at index n + 2. That entry credits Martin Griffiths for a sequence of multiset partition counts. The paper's Theorem 3.22 counts the class with the additional exclusion 1123.",
+    "revision": "ba85cbb98f82a931423e94610678b71cb2f1d253",
+    "sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c"
+  },
+  "source_digest": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c",
+  "sources": {
+    "README.md": {
+      "sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.VecNotation\nimport Mathlib.Data.Finset.Card\nimport Mathlib.Data.Fintype.Pi\n\n/-- A classical occurrence preserves strict comparisons and equalities on an increasing\ntuple of positions. -/\ndef ElizaldeLuo.occurs {n : ℕ} (w : Fin (2 * n) → Fin n)\n    (pattern : Fin 4 → ℕ) : Prop :=\n  ∃ i : Fin 4 → Fin (2 * n), StrictMono i ∧\n    ∀ r s : Fin 4,\n      (w (i r) < w (i s) ↔ pattern r < pattern s) ∧\n      (w (i r) = w (i s) ↔ pattern r = pattern s)\n\n/-- The words on `Fin n` with two of each letter, no nested pair of equal-letter arcs,\nand no occurrence of either `1132` or `3312`. -/\ndef ElizaldeLuo.admissible {n : ℕ} (w : Fin (2 * n) → Fin n) : Prop :=\n  (∀ a : Fin n, (Finset.univ.filter fun i => w i = a).card = 2) ∧\n    ¬ ElizaldeLuo.occurs w ![1, 2, 2, 1] ∧\n    ¬ ElizaldeLuo.occurs w ![2, 1, 1, 2] ∧\n    ¬ ElizaldeLuo.occurs w ![1, 1, 3, 2] ∧\n    ¬ ElizaldeLuo.occurs w ![3, 3, 1, 2]\n\n/-- The cardinality of the avoidance class in Table 4, fourth entry. -/\nnoncomputable def ElizaldeLuo.count (n : ℕ) : ℕ := by\n  classical\n  exact (Finset.univ.filter fun w : Fin (2 * n) → Fin n => ElizaldeLuo.admissible w).card\n\n/-- The empty word contributes one. For positive sizes the table's formula is written\nwith its subtraction term moved to the left. -/\ndef wishpool_target_prop : Prop :=\n  ElizaldeLuo.count 0 = 1 ∧\n    ∀ n : ℕ, ElizaldeLuo.count (n + 1) + 3 * 2 ^ n = 3 ^ (n + 1) + 1\n",
+    "state": "preparing",
+    "target_digest": "6572fc0ff2c498f2662048137b6a1e02aa989339e2020dc4b5e52fb20e0c1b8f"
+  },
+  "target_id": "proposition"
+}

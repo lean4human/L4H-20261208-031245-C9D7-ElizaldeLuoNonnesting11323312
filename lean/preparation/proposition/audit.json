@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "word_multiplicities",
+      "conclusion": "The order-preserving relabeling a to a.val+1 matches [n].",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "For every letter a in Fin n, its fiber among all 2*n positions has size two.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "classical_occurrence",
+      "conclusion": "All four positions and the comparison in each direction are included.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "Existentially choose four increasing indices and impose both equivalences for every pair of pattern positions.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "nonnesting",
+      "conclusion": "With exactly two copies of each letter, a nested arc has a smaller or larger outer label, giving the two patterns respectively.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "For any candidate word, exclude occurrences of each of the two patterns.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "pattern_pair",
+      "conclusion": "The pattern vectors are exactly the fourth data row's two patterns.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "Both exclusions apply simultaneously at every size.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "exact_cardinality",
+      "conclusion": "The filter card counts words once with no quotient or weight.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "Count every element of the finite function space satisfying the admissibility predicate.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "positive_sizes",
+      "conclusion": "Move the subtraction term across the equality to obtain the Lean equation in the natural numbers.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "Every m in the natural numbers gives exactly one positive size n=m+1.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+      "clause": "empty_word",
+      "conclusion": "There is exactly one empty function and it meets all avoidance conditions.",
+      "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+      "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+      "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+      "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+      "quantifiers": "The initial conjunct fixes size zero.",
+      "scope_and_credit": "Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9508910b9945a217df69a1a11dbec65b75c3a0c1a04830b2a3e6d50a6cf694f9",
+  "repository": "lean4human/L4H-20261208-031245-C9D7-ElizaldeLuoNonnesting11323312",
+  "reviewer_operation": "site-review-y1HlN62tq8qjv_OnRE7dQzmUblpSedJkMdiWJ3jqykg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Elizalde and Luo, Pattern avoidance in nonnesting permutations, arXiv:2412.00336v6, section 4, Table 4, fourth data row, with the definitions of classical occurrence and nonnesting in section 1. The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class. For every positive integer size n, the exact count is 3^n - 3*2^(n-1) + 1. The frozen proposition also records the uniquely determined empty-word count 1. Enumerating the admissible Fin-valued functions gives c_n exactly. Reindexing n=m+1 and adding 3*2^m to both sides gives the Lean natural-number equality. The empty-word conjunct follows from the definitions. The fourth data row concerns the single pattern set {1132,3312}. Problem 1 concerns the single pattern 123 and Theorem 4.1 concerns a descent polynomial for middle-repeat patterns. The table's shared algebraic OGF is for the second and third data rows. Sergi Elizalde and Amya Luo proposed the formula in the 2024 first arXiv version. Version 6 reports testing the conjectures through size 8. OEIS A168583 credits Martin Griffiths for the multiset partition sequence, which agrees with the conjectured positive-size formula at index n+2. The authors' Theorem 3.22 counts the subclass also avoiding 1123.",
+  "source_digest": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c",
+  "target_id": "proposition"
+}
