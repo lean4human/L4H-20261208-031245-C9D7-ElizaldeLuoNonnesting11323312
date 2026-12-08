@@ -24,6 +24,30 @@
           "value": "这一公式将给出该模式对在每个规模下的精确计数，并建立与 A168583 所计多重集分拆之间的计数关系。"
         }
       },
+      "review": {
+        "boundary_cases": "At size zero there is one empty word, the multiplicity condition is vacuous, and there is no four-position witness. At positive size n, write n=m+1 for a unique m in the natural numbers.",
+        "correspondence": {
+          "conclusion": "For every positive integer size n, the exact count is 3^n - 3*2^(n-1) + 1. The frozen proposition also records the uniquely determined empty-word count 1.",
+          "correspondence": "Enumerating the admissible Fin-valued functions gives c_n exactly. Reindexing n=m+1 and adding 3*2^m to both sides gives the Lean natural-number equality. The empty-word conjunct follows from the definitions.",
+          "definitions": "Use Fin (2*n) for positions and Fin n for letters. Adding 1 to the letter value identifies Fin n in order with the paper's alphabet [n]. The fiber cardinalities are exactly two. StrictMono selects an increasing four-position subsequence, and the two biconditionals preserve all strict order and equality relations.",
+          "hypotheses": "The word is nonnesting by simultaneous avoidance of 1221 and 2112 and must avoid both 1132 and 3312. These predicates are the membership conditions of the counted class.",
+          "reviewer": "site-review-y1HlN62tq8qjv_OnRE7dQzmUblpSedJkMdiWJ3jqykg",
+          "scope": "The fourth data row concerns the single pattern set {1132,3312}. Problem 1 concerns the single pattern 123 and Theorem 4.1 concerns a descent polynomial for middle-repeat patterns. The table's shared algebraic OGF is for the second and third data rows.",
+          "source_statement": "Elizalde and Luo, Pattern avoidance in nonnesting permutations, arXiv:2412.00336v6, section 4, Table 4, fourth data row, with the definitions of classical occurrence and nonnesting in section 1."
+        },
+        "dependencies": "The target uses Mathlib for finite cardinality, finite function spaces and vector notation. The version-matched Lean check validated the empty word and algebraic restatement.",
+        "domains": "The size is a nonnegative integer. The tabulated expression is evaluated for positive sizes. All words have length 2*n and use exactly the specified doubled alphabet.",
+        "evidence": {
+          "audit_sha256": "41da36f746fdf41e98ca028301dc3882181fd66fe9fe7259f351d5eee6ea4526",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9508910b9945a217df69a1a11dbec65b75c3a0c1a04830b2a3e6d50a6cf694f9"
+        },
+        "nonvacuity": "The increasing sequence of adjacent equal-letter blocks is admissible at each size. All words in the class are counted by filtering the finite function space.",
+        "preparer": "site-publication-ba85cbb98f82a931423e94610678b71cb2f1d253",
+        "reviewer": "site-review-y1HlN62tq8qjv_OnRE7dQzmUblpSedJkMdiWJ3jqykg",
+        "source_sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c",
+        "target_digest": "6572fc0ff2c498f2662048137b6a1e02aa989339e2020dc4b5e52fb20e0c1b8f"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "ba85cbb98f82a931423e94610678b71cb2f1d253",
         "sha256": "45870d7e0395a188d1ede46e25ae5599e07266902c44bb9258cc4ac3c442b20c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6572fc0ff2c498f2662048137b6a1e02aa989339e2020dc4b5e52fb20e0c1b8f"
     }
   }
